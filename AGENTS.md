@@ -12,13 +12,10 @@ Interactive geography quiz game ("Concellos de Galicia") built with Next.js App 
 
 ## Context & Token Efficiency (Read This First)
 
-Several SVG and component files are ~550 KB because they embed full Galicia municipality vector paths:
+Several SVG and geometry data files are ~550 KB because they embed full Galicia municipality vector paths:
 
-- **NEVER read [app/MapaConcellos.tsx](app/MapaConcellos.tsx) in full** (568 lines, ~573 KB).
-  - Read lines **1–246** for all React state, audio, zoom/wheel handling, scoring, styles, and `<TransformWrapper>` setup.
-  - Read lines **560–568** for closing JSX tags.
-  - Lines **247–559** are 313 single-line `<path d="..." id="..." />` elements. Use targeted search (`rg` / `Select-String`) to inspect or locate specific `id="..."` attributes instead of reading those lines.
-- **Avoid reading** [app/MapaConcellos.svg](app/MapaConcellos.svg) (~548 KB), [app/icon.svg](app/icon.svg) (~556 KB), or [app/es.svg](app/es.svg) (~84 KB) unless editing vector assets directly.
+- **NEVER read [app/data/concellos.ts](app/data/concellos.ts) in full** (~547 KB, 313 municipality `id` + `d` paths). Use targeted search (`Select-String`) to inspect or locate specific `id` entries instead.
+- **Avoid reading** [app/provinceBorders.ts](app/provinceBorders.ts) or [app/icon.svg](app/icon.svg) (~556 KB) unless editing vector assets directly.
 
 ## Tech Stack & Environment
 
@@ -37,29 +34,32 @@ Several SVG and component files are ~550 KB because they embed full Galicia muni
 - `npx tsc --noEmit` — Run standalone TypeScript typecheck.
 
 **Current baseline** (no test runner is configured in `package.json`):
-- `npx tsc --noEmit` and `npm run build` pass cleanly.
-- `npm run lint` emits Babel's `>500KB` deoptimization note on [app/MapaConcellos.tsx](app/MapaConcellos.tsx) and currently fails on 6 pre-existing findings in that file (`react-hooks/set-state-in-effect` at lines 44 & 124, `@typescript-eslint/no-explicit-any` at lines 45 & 242, `@typescript-eslint/no-unused-vars` at line 104, `react-hooks/exhaustive-deps` at line 125). Always run `npx tsc --noEmit`, `npm run build`, and `npm run lint` after code changes; do not introduce new lint errors or warnings, and clean up touched code when editing those lines.
+- `npx tsc --noEmit`, `npm run build`, and `npm run lint` all pass cleanly with zero errors or warnings. Always run all three after code changes and do not introduce lint errors or warnings.
 
 ## File Map
 
-- [app/layout.tsx](app/layout.tsx) — Root layout, `Geist` / `Geist_Mono` fonts (`next/font/google`), and Spanish SEO `metadata` (note: `<html lang="en">` is currently set).
-- [app/page.tsx](app/page.tsx) — Server Component page shell (`header` + `main` + `footer`, `#0c2151` navy / `#FCCE10` gold palette) rendering `<MapaConcellos />`.
-- [app/MapaConcellos.tsx](app/MapaConcellos.tsx) — Client Component containing all game state, Web Audio SFX, zoom/pan controls, and the inline SVG map.
+- [app/layout.tsx](app/layout.tsx) — Root layout, `Geist` / `Geist_Mono` fonts (`next/font/google`), `<html lang="es">`, and Spanish SEO `metadata`.
+- [app/page.tsx](app/page.tsx) — Server Component entry rendering `<JuegoGeografia />`.
+- [app/JuegoGeografia.tsx](app/JuegoGeografia.tsx) — Client Component page shell (`header` + `main` + `footer`, `#0c2151` navy / `#FCCE10` gold palette) managing `provinceMode` and `mapMode` selectors and rendering `<MapaConcellos key={provinceMode} ... />`.
+- [app/MapaConcellos.tsx](app/MapaConcellos.tsx) — Client Component containing all game state, province/map mode support, zoom/pan container, final summary view, and the SVG map rendered from `app/data/concellos.ts`.
+- [app/hooks/useGameAudio.ts](app/hooks/useGameAudio.ts) — Client hook managing `AudioContext`, fetching/decoding `/correct.mp3` and `/incorrect.mp3`, and playing feedback SFX (`playCorrect`, `playIncorrect`).
+- [app/hooks/useMapZoom.ts](app/hooks/useMapZoom.ts) — Client hook managing `mapContainerRef`, `transformRef`, the capture-phase mouse-wheel zoom listener, and `--zoom-scale` calculation from `window.visualViewport`.
+- [app/data/concellos.ts](app/data/concellos.ts) — Typed data module containing the 313 concello IDs and SVG `d` paths.
+- [app/provinceBorders.ts](app/provinceBorders.ts) — Interprovincial border SVG path (`PROVINCE_BORDERS_PATH`) rendered over the map.
 - [app/globals.css](app/globals.css) — Tailwind v4 entry point and `@theme inline` font/color tokens.
 - [app/icon.svg](app/icon.svg) — Next.js App Router file-convention favicon (Galicia map SVG).
-- [app/MapaConcellos.svg](app/MapaConcellos.svg) — Source/reference SVG of the 313 concellos (not imported at runtime).
-- [app/es.svg](app/es.svg) — Unused SimpleMaps Spain communities SVG leftover in `app/`.
 - [public/correct.mp3](public/correct.mp3), [public/incorrect.mp3](public/incorrect.mp3) — Feedback audio fetched at runtime.
 - [public/googlee5855438b8c6d35c.html](public/googlee5855438b8c6d35c.html) — Google Search Console verification file. **Do not remove or alter.**
-- `public/{file,globe,next,vercel,window}.svg` — Unused `create-next-app` template SVGs.
 
 ## Architecture & Game Invariants
 
 When modifying game logic, map rendering, or adding new maps/modes, preserve these invariants in [app/MapaConcellos.tsx](app/MapaConcellos.tsx):
 
-1. **1:1 Concello ID Coupling**:
-   - `CONCELLOS_GALICIA` (313 items) must match the exact `<path id="...">` attributes inside `<g id="Municipios_-7023933172321596289">` (313 paths, no duplicates) and the UI denominator (`{puntos}/313`).
-   - Solved colors are applied via an `isMounted`-gated `<style>` block using `#${id.replace(/\s+/g, '\\ ')} { fill: ${color} !important; }`. Note that if future IDs include CSS-special punctuation beyond spaces/hyphens, switch to `CSS.escape(id)`.
+1. **1:1 Concello ID Coupling & Modes**:
+   - `CONCELLOS_GALICIA` (313 items) must match the exact `<path id="...">` attributes inside `<g id="Municipios_-7023933172321596289">` (313 paths, no duplicates).
+   - `CONCELLOS_POR_PROVINCIA` slices `CONCELLOS_GALICIA` into `galicia` (313), `coruna` (93), `lugo` (67), `ourense` (92), and `pontevedra` (61); the UI denominator reflects the active province total.
+   - `mapMode` switches between `"proporcional"` (`587/619` aspect ratio) and `"ancho"` (`800/619` via `WIDE_SCALE_X`).
+   - Solved and dimmed colors are applied via an `isMounted`-gated `<style>` block using `#${CSS.escape(id)} { fill: ${color} !important; }`.
 2. **Scoring & Attempt Rules**:
    - Clicks ignore non-`<path>` targets and drags where pointer movement between `onPointerDown` and `onClick` exceeds `5px`.
    - Wrong clicks on already-solved concellos (`acertados[idPulsado]`) are ignored (`return`).
@@ -79,5 +79,5 @@ When modifying game logic, map rendering, or adding new maps/modes, preserve the
 ## Conventions & Refactoring Guidance
 
 - **Language**: Keep user-facing UI text and game comments in Spanish, and preserve exact Galician municipality spellings in IDs/prompts.
-- **Keep geometry out of large TSX files**: Avoid growing `app/MapaConcellos.tsx` further (>500 KB already triggers Babel deoptimization). For major map features or new regions, prefer extracting path geometry (`id` + `d`) into a typed data/JSON module and rendering `<path>` elements from data.
+- **Keep geometry out of TSX files**: Path geometry (`id` + `d`) lives in [app/data/concellos.ts](app/data/concellos.ts). For future map features or new regions, keep geometry in typed data/JSON modules under `app/data/` and render `<path>` elements from data.
 - **No external runtime APIs**: Everything currently runs client-side with static Next.js output (`/`, `/_not-found`, `/icon.svg`); avoid unnecessary client state or server dependencies unless requested.
