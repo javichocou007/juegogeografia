@@ -180,7 +180,7 @@ export default function MapaConcellos() {
                     </div>
                 </div>
             </div>
-            <div ref={mapContainerRef} className="flex justify-center items-center p-2 md:p-4 bg-[#95bec8] w-full aspect-[800/619] md:aspect-auto md:flex-1 md:rounded-lg overflow-hidden">
+            <div ref={mapContainerRef} className="flex justify-center items-center bg-[#95bec8] w-full aspect-[800/619] md:aspect-auto md:flex-1 md:rounded-lg overflow-hidden">
 
                 {isMounted && (
                     <style>{`
@@ -222,6 +222,7 @@ export default function MapaConcellos() {
                 >
                     <TransformComponent
                         wrapperStyle={{ width: "100%", height: "100%" }}
+                        contentClass="p-2 md:p-4"
                         contentStyle={{ width: "100%", height: "100%", display: "flex", justifyContent: "center", alignItems: "center" }}
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny" viewBox="0 0 800 619" strokeLinecap="round" strokeLinejoin="round" className="w-full h-auto max-h-[70vh] md:max-h-full">
