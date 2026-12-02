@@ -13,9 +13,9 @@ export default function JuegoGeografia() {
 
   return (
     <div className="flex flex-col min-h-dvh bg-white">
-      <header className="bg-[#0c2151] px-3 py-2.5 desktop:px-4 desktop:py-0 desktop:h-[88px] border-b border-[#cbd5e1] flex flex-col desktop:flex-row items-center justify-between gap-2 desktop:flex-nowrap desktop:gap-3 xl:grid xl:grid-cols-[1fr_auto_1fr]">
+      <header className="bg-[#0c2151] p-4 desktop:p-6 border-b border-[#cbd5e1] flex flex-col desktop:grid desktop:grid-cols-[1fr_auto_1fr] items-center justify-between gap-2 desktop:gap-3">
         <div className="flex items-center justify-between w-full desktop:contents">
-          <h1 className="text-xl sm:text-2xl lg:text-2xl xl:text-3xl font-bold text-[#FCCE10] text-center whitespace-nowrap shrink-0 desktop:order-2">
+          <h1 className="text-2xl desktop:text-4xl font-bold text-[#FCCE10] text-center desktop:order-2">
             Juego de Geografía
           </h1>
           <button
@@ -40,7 +40,7 @@ export default function JuegoGeografia() {
           </button>
         </div>
 
-        <div className={`${menuOpen ? "grid grid-cols-1 sm:grid-cols-2 pt-2 border-t border-white/20" : "hidden"} w-full gap-2 desktop:order-1 desktop:flex desktop:flex-wrap desktop:items-center desktop:justify-start desktop:w-auto desktop:pt-0 desktop:border-t-0 desktop:gap-1.5 xl:gap-2`}>
+        <div className={`${menuOpen ? "grid grid-cols-1 sm:grid-cols-2 pt-2 border-t border-white/20" : "hidden"} w-full gap-2 desktop:order-1 desktop:flex desktop:flex-wrap desktop:items-center desktop:justify-start desktop:w-auto desktop:pt-0 desktop:border-t-0`}>
           <label htmlFor="timer-mode-select" className="sr-only">
             Cronómetro
           </label>
@@ -48,7 +48,7 @@ export default function JuegoGeografia() {
             id="timer-mode-select"
             value={timerEnabled ? "on" : "off"}
             onChange={(e) => setTimerEnabled(e.target.value === "on")}
-            className="w-full desktop:w-auto bg-[#0c2151] text-white border border-white rounded-md px-2.5 py-2 desktop:px-2 desktop:py-1 xl:px-2.5 xl:py-1.5 text-sm desktop:text-xs xl:text-sm font-semibold cursor-pointer focus:outline-none"
+            className="w-full desktop:w-auto bg-[#0c2151] text-white border border-white rounded-md px-2.5 py-1.5 text-sm font-semibold cursor-pointer focus:outline-none"
           >
             <option value="off">Sin cronómetro</option>
             <option value="on">Con cronómetro</option>
@@ -61,14 +61,14 @@ export default function JuegoGeografia() {
             id="hints-mode-select"
             value={hintsEnabled ? "on" : "off"}
             onChange={(e) => setHintsEnabled(e.target.value === "on")}
-            className="w-full desktop:w-auto bg-[#0c2151] text-white border border-white rounded-md px-2.5 py-2 desktop:px-2 desktop:py-1 xl:px-2.5 xl:py-1.5 text-sm desktop:text-xs xl:text-sm font-semibold cursor-pointer focus:outline-none"
+            className="w-full desktop:w-auto bg-[#0c2151] text-white border border-white rounded-md px-2.5 py-1.5 text-sm font-semibold cursor-pointer focus:outline-none"
           >
             <option value="on">Con pistas</option>
             <option value="off">Sin pistas</option>
           </select>
         </div>
 
-        <div className={`${menuOpen ? "grid grid-cols-1 sm:grid-cols-3" : "hidden"} w-full gap-2 desktop:order-3 desktop:flex desktop:flex-wrap desktop:items-center desktop:justify-end desktop:w-auto desktop:gap-1.5 xl:gap-2`}>
+        <div className={`${menuOpen ? "grid grid-cols-1 sm:grid-cols-3" : "hidden"} w-full gap-2 desktop:order-3 desktop:flex desktop:flex-wrap desktop:items-center desktop:justify-end desktop:w-auto`}>
           <label htmlFor="province-mode-select" className="sr-only">
             Modo de provincia
           </label>
@@ -76,7 +76,7 @@ export default function JuegoGeografia() {
             id="province-mode-select"
             value={provinceMode}
             onChange={(e) => setProvinceMode(e.target.value as ProvinceMode)}
-            className="w-full desktop:w-auto bg-[#0c2151] text-white border border-white rounded-md px-2.5 py-2 desktop:px-2 desktop:py-1 xl:px-2.5 xl:py-1.5 text-sm desktop:text-xs xl:text-sm font-semibold cursor-pointer focus:outline-none"
+            className="w-full desktop:w-auto bg-[#0c2151] text-white border border-white rounded-md px-2.5 py-1.5 text-sm font-semibold cursor-pointer focus:outline-none"
           >
             <option value="galicia">Toda Galicia (313)</option>
             <option value="coruna">A Coruña (93)</option>
@@ -92,7 +92,7 @@ export default function JuegoGeografia() {
             id="map-mode-select"
             value={mapMode}
             onChange={(e) => setMapMode(e.target.value as MapMode)}
-            className="w-full desktop:w-auto bg-[#0c2151] text-white border border-white rounded-md px-2.5 py-2 desktop:px-2 desktop:py-1 xl:px-2.5 xl:py-1.5 text-sm desktop:text-xs xl:text-sm font-semibold cursor-pointer focus:outline-none"
+            className="w-full desktop:w-auto bg-[#0c2151] text-white border border-white rounded-md px-2.5 py-1.5 text-sm font-semibold cursor-pointer focus:outline-none"
           >
             <option value="proporcional">Mapa real</option>
             <option value="ancho">Mapa ancho</option>
@@ -105,7 +105,7 @@ export default function JuegoGeografia() {
             id="game-mode-select"
             value={gameMode}
             onChange={(e) => setGameMode(e.target.value as GameMode)}
-            className="w-full desktop:w-auto bg-[#0c2151] text-white border border-white rounded-md px-2.5 py-2 desktop:px-2 desktop:py-1 xl:px-2.5 xl:py-1.5 text-sm desktop:text-xs xl:text-sm font-semibold cursor-pointer focus:outline-none"
+            className="w-full desktop:w-auto bg-[#0c2151] text-white border border-white rounded-md px-2.5 py-1.5 text-sm font-semibold cursor-pointer focus:outline-none"
           >
             <option value="clic">Buscar en el mapa</option>
             <option value="escribir-todos">Escribir todos</option>
@@ -114,7 +114,7 @@ export default function JuegoGeografia() {
         </div>
       </header>
 
-      <main className="flex-grow flex flex-col items-center justify-start min-h-[102dvh] p-2 desktop:min-h-0 desktop:justify-center desktop:px-4 desktop:pt-[calc(1dvh+12px)] desktop:pb-[calc(1dvh+16px)] bg-white w-full">
+      <main className="flex-grow flex flex-col items-center justify-center p-2 md:p-4 bg-white w-full max-w-7xl mx-auto">
         <MapaConcellos
           key={`${provinceMode}-${gameMode}`}
           mapMode={mapMode}

@@ -216,8 +216,8 @@ export default function MapaConcellos({
     };
 
     return (
-        <div className="flex flex-col desktop:flex-row desktop:items-center desktop:justify-center w-full gap-2 desktop:gap-4 xl:gap-6">
-            <div className='flex items-center justify-center p-1 desktop:p-0 desktop:w-72 lg:w-80 xl:w-96 2xl:w-[28rem] shrink-0'>
+        <div className="flex flex-col md:grid md:grid-cols-[25%_1fr] w-full gap-2 md:gap-4">
+            <div className='flex items-center justify-center p-2 md:p-3 shrink-0'>
 
                 <div className="flex flex-col justify-center text-white bg-[#0c2151]/80 rounded-lg p-3 gap-2 w-full font-bold text-center">
 
@@ -245,7 +245,7 @@ export default function MapaConcellos({
                                 autoComplete="off"
                                 spellCheck={false}
                                 disabled={!isMounted || showSummary}
-                                className="w-full text-base desktop:text-lg text-white bg-[#0c2151] px-3 py-2 rounded-lg border border-white text-center focus:outline-none focus:border-[#FCCE10] placeholder:text-white/50 disabled:opacity-60"
+                                className="w-full text-base md:text-lg text-white bg-[#0c2151] px-3 py-2 rounded-lg border border-white text-center focus:outline-none focus:border-[#FCCE10] placeholder:text-white/50 disabled:opacity-60"
                             />
                         </form>
                     )}
@@ -257,8 +257,7 @@ export default function MapaConcellos({
                     </div>
                 </div>
             </div>
-            <div className={`flex items-center justify-center w-full desktop:flex-1 desktop:h-[98dvh] desktop:[container-type:size] ${isWide ? "desktop:max-w-[calc(98dvh*832/619)]" : "desktop:max-w-[calc(98dvh*610.48/619)]"}`}>
-                <div ref={mapContainerRef} className={`flex justify-center items-center bg-[#95bec8] w-full max-h-[75dvh] mb-4 desktop:mb-0 desktop:max-h-none desktop:max-w-none desktop:aspect-auto rounded-lg overflow-hidden ${isWide ? "aspect-[800/619] max-w-[calc(75dvh*800/619)] desktop:w-[min(100cqw,calc(100cqh*832/619))] desktop:h-[min(100cqh,calc(100cqw*619/832))]" : "aspect-[587/619] max-w-[calc(75dvh*587/619)] desktop:w-[min(100cqw,calc(100cqh*610.48/619))] desktop:h-[min(100cqh,calc(100cqw*619/610.48))]"}`}>
+            <div ref={mapContainerRef} className={`flex justify-center items-center bg-[#95bec8] w-full max-h-[calc(100dvh-1rem)] ${isWide ? "aspect-[800/619]" : "aspect-[587/619]"} md:aspect-auto md:max-h-none md:h-[calc(100dvh-1rem)] md:flex-1 md:rounded-lg overflow-hidden`}>
 
                 {isMounted && (
                     <style>{`
@@ -365,7 +364,7 @@ export default function MapaConcellos({
                 >
                     <TransformComponent
                         wrapperStyle={{ width: "100%", height: "100%" }}
-                        contentClass="p-[calc(0.375rem+1%)] desktop:p-[calc(0.5rem+1%)]"
+                        contentClass="p-2 md:p-4"
                         contentStyle={{ width: "100%", height: "100%", display: "flex", justifyContent: "center", alignItems: "center" }}
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny" viewBox={isWide ? "0 0 800 619" : "0 0 587 619"} strokeLinecap="round" strokeLinejoin="round" className="w-full h-full">
@@ -416,7 +415,6 @@ export default function MapaConcellos({
                         </svg>
                     </TransformComponent>
                 </TransformWrapper>
-                </div>
             </div>
 
         </div>
