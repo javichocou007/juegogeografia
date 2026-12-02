@@ -1,14 +1,5 @@
 @import "tailwindcss";
 
-@custom-variant desktop {
-  @media (min-width: 1024px) {
-    @slot;
-  }
-  @media (min-width: 768px) and (orientation: landscape) {
-    @slot;
-  }
-}
-
 :root {
   --background: #ffffff;
   --foreground: #171717;
