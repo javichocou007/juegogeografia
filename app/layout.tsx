@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Concellos de Galicia",
-  description: "Juego  de geografia para aprender los concellos de galicia y sus posiciones",
-  keywords: ['Juego geografia', 'Concellos galicia', 'Juego geografia concellos galicia', 'Juego geografia municipios galicia', 'Municipios galicia', 'Mapa concellos galicia', 'Aprender concellos galicia', 'Juego geografía Galicia'],
+  description: "Juego quiz de geografia para aprender los concellos o municipios de galicia y sus posiciones en el mapa",
+  keywords: ['Quiz geografia municipios galicia', 'Concellos galicia', 'Juego geografia concellos galicia', 'Juego geografia municipios galicia','Mapa concellos galicia', 'Aprender concellos galicia'],
 };
 
 export default function RootLayout({
