@@ -21,6 +21,9 @@ const WIDE_SCALE_X = 800 / 587;
 const emptySubscribe = () => () => {};
 
 const CONCELLOS_GALICIA: readonly ConcelloId[] = CONCELLOS_PATHS.map((concello) => concello.id);
+const CONCELLO_PATH_BY_ID: ReadonlyMap<ConcelloId, string> = new Map(
+    CONCELLOS_PATHS.map((concello) => [concello.id, concello.d])
+);
 
 const CONCELLOS_POR_PROVINCIA: Record<ProvinceMode, readonly ConcelloId[]> = {
     galicia: CONCELLOS_GALICIA,
@@ -61,7 +64,8 @@ export default function MapaConcellos({
         rojo: "#bf4140",
         fallo: "#702e2eff",
         defecto: "#f3f4f7",
-        atenuado: "#166c38"
+        atenuado: "#166c38",
+        gris: "#9ca3af"
     };
 
     // Estado del juego
@@ -74,6 +78,7 @@ export default function MapaConcellos({
     const [puntos, setPuntos] = useState(0);
     const [showSummary, setShowSummary] = useState(false);
     const [inputValue, setInputValue] = useState("");
+    const [ultimoEscrito, setUltimoEscrito] = useState<ConcelloId | "">("");
     const [timerStarted, setTimerStarted] = useState(false);
 
     // Refs y hooks
@@ -107,10 +112,20 @@ export default function MapaConcellos({
     const objetivoPreviewColor =
         gameMode === "escribir-senalado" && objetivo
             ? intentos === 0
-                ? COLORES.blanco
+                ? COLORES.gris
                 : intentos === 1
                     ? COLORES.amarillo
                     : COLORES.naranja
+            : null;
+    const highlightedBorderId =
+        gameMode === "escribir-senalado"
+            ? objetivo
+            : gameMode === "escribir-todos"
+                ? ultimoEscrito
+                : "";
+    const objetivoBorderPath =
+        isMounted && highlightedBorderId
+            ? CONCELLO_PATH_BY_ID.get(highlightedBorderId) ?? null
             : null;
 
     const nuevaPregunta = (listaActualizada: readonly ConcelloId[]) => {
@@ -136,6 +151,7 @@ export default function MapaConcellos({
         if (intentos >= 3) colorFinal = COLORES.rojo;
 
         setAcertados(prev => ({ ...prev, [id]: colorFinal }));
+        setUltimoEscrito(id);
         const listaActualizada = disponibles.filter(c => c !== id);
         setDisponibles(listaActualizada);
 
@@ -411,6 +427,21 @@ export default function MapaConcellos({
                                     pointerEvents="none"
                                 >
                                     <path d={comarcaBorderHint} fill="none" stroke={COLORES.naranja} strokeWidth={1.5} />
+                                </g>
+                            )}
+                            {objetivoBorderPath && (
+                                <g
+                                    id="Borde_Objetivo"
+                                    transform={isWide ? `scale(${WIDE_SCALE_X} 1)` : undefined}
+                                    pointerEvents="none"
+                                >
+                                    <path
+                                        d={objetivoBorderPath}
+                                        fill="none"
+                                        stroke="#000000"
+                                        strokeWidth={1}
+                                        vectorEffect="non-scaling-stroke"
+                                    />
                                 </g>
                             )}
                         </svg>

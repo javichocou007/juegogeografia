@@ -1,8 +1,10 @@
 export function normalizeConcelloName(value: string): string {
     return value
-        .trim()
-        .replace(/\s+/g, " ")
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase();
+        .toLowerCase()
+        .replace(/-/g, " ")
+        .replace(/\s+/g, " ")
+        .trim()
+        .replace(/^(?:a|o|as|os)\s+/, "");
 }
